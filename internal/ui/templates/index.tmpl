@@ -1,0 +1,31 @@
+{{define "content"}}
+<header class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
+  <div>
+    <h1 class="text-3xl font-bold tracking-tight">Multi-DB Monitor</h1>
+  </div>
+  <div class="flex items-center gap-3">
+    <button
+      class="btn hover:opacity-90"
+      hx-get="/ui/partials/services" hx-target="#services" hx-swap="innerHTML">
+      Reload
+    </button>
+    <button
+      class="btn btn-ghost border hover:bg-slate-50 text-slate-900"
+      hx-get="/ui/partials/services" hx-target="#services" hx-swap="innerHTML"
+      hx-trigger="every 30s">
+      Auto-refresh (30s)
+    </button>
+  </div>
+</header>
+
+<section id="services"
+  hx-get="/ui/partials/services"
+  hx-trigger="load"
+  hx-swap="innerHTML">
+  <div class="text-slate-500">Loading…</div>
+</section>
+{{end}}
+
+{{define "index.tmpl"}}
+  {{template "base" .}}
+{{end}}

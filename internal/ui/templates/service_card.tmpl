@@ -1,0 +1,32 @@
+{{define "service_card.tmpl"}}
+<div class="card shadow-soft rounded-2xl p-5 flex flex-col gap-4">
+  <div class="flex items-center justify-between">
+    <h3 class="text-lg font-semibold tracking-tight">{{.Service}}</h3>
+    {{if .OK}}
+      <span class="pill pill-ok"><span class="dot dot-ok"></span> healthy</span>
+    {{else}}
+      <span class="pill pill-warn"><span class="dot dot-warn"></span> unknown</span>
+    {{end}}
+  </div>
+
+  <div class="text-sm muted">
+    <div>Last ping: <span class="font-medium text-slate-800">{{.Now}}</span></div>
+    {{if .Err}}
+      <div class="mt-1 text-red-600">{{.Err}}</div>
+    {{end}}
+  </div>
+
+  <div class="mt-auto flex items-center gap-2">
+    <button
+      class="btn hover:opacity-90"
+      hx-get="/ui/partials/ping/{{.Service}}" hx-target="closest div" hx-swap="outerHTML">
+      Ping
+    </button>
+    <button
+      class="btn btn-ghost border hover:bg-slate-50 text-slate-900"
+      hx-get="/ui/partials/ping/{{.Service}}" hx-vals='{"reset":true}' hx-target="closest div" hx-swap="outerHTML">
+      Reset
+    </button>
+  </div>
+</div>
+{{end}}

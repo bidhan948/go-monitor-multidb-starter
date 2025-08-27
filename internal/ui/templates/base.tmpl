@@ -1,0 +1,43 @@
+{{define "base"}}
+<!doctype html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{block "title" .}}{{.Title}}{{end}}</title>
+
+  <!-- HTMX -->
+  <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+
+  <!-- ✅ Tailwind via CDN (no build step) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // optional: tweak Tailwind defaults
+    tailwind.config = {
+      theme: {
+        extend: {
+          boxShadow: { soft: '0 8px 30px rgba(0,0,0,.06)' }
+        }
+      }
+    }
+  </script>
+
+  <!-- tiny fallback if CDN blocked -->
+  <style>
+    .container{max-width:1200px;margin:0 auto;padding:24px}
+    .card{border:1px solid #e5e7eb;border-radius:16px;padding:16px;background:#fff}
+    .muted{color:#6b7280}
+    .btn{padding:8px 12px;border-radius:10px;border:1px solid #e5e7eb;background:#0f172a;color:#fff}
+    .btn-ghost{background:#fff;color:#0f172a}
+    .pill{font-size:.75rem;border-radius:999px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center}
+    .pill-ok{background:#dcfce7;color:#166534}.dot{width:8px;height:8px;border-radius:999px}
+    .dot-ok{background:#16a34a}.pill-warn{background:#fef3c7;color:#92400e}.dot-warn{background:#d97706}
+  </style>
+</head>
+<body class="min-h-full text-slate-900">
+  <div class="container">
+    {{ template "content" . }}
+  </div>
+</body>
+</html>
+{{end}}

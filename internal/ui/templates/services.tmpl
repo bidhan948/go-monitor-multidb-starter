@@ -1,0 +1,12 @@
+{{define "services.tmpl"}}
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+  {{if not .Services}}
+    <div class="col-span-full text-slate-600">
+      No services configured. Check <code class="px-1 rounded bg-slate-100">SERVICES</code> in your <code>.env</code>.
+    </div>
+  {{end}}
+  {{range .Services}}
+    {{template "service_card.tmpl" dict "Service" . "OK" false "Now" "never" "Err" ""}}
+  {{end}}
+</div>
+{{end}}

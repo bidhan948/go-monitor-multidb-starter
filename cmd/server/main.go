@@ -14,6 +14,7 @@ import (
 	"github.com/bidhan948/go-monitor-multidb-starter/internal/database"
 	"github.com/bidhan948/go-monitor-multidb-starter/internal/handlers"
 	"github.com/bidhan948/go-monitor-multidb-starter/internal/httpx"
+	"github.com/bidhan948/go-monitor-multidb-starter/internal/ui"
 	"github.com/bidhan948/go-monitor-multidb-starter/internal/version"
 )
 
@@ -34,6 +35,15 @@ func main() {
 
 	base.Route("/api/v1", func(v1 chi.Router) {
 		handlers.RegisterAll(v1, mgr)
+	})
+
+	uiSrv, err := ui.New(mgr)
+	if err != nil {
+		log.Fatalf("ui: %v", err)
+	}
+
+	base.Route("/", func(r chi.Router) {
+		uiSrv.Mount(r)
 	})
 
 	log.Printf("version=%s commit=%s build=%s", version.Version, version.Commit, version.BuildDate)
