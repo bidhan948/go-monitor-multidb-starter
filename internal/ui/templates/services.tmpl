@@ -6,7 +6,9 @@
     </div>
   {{end}}
   {{range .Services}}
-    {{template "service_card.tmpl" dict "Service" . "OK" false "Now" "never" "Err" ""}}
+    <div id="card-{{.}}">
+      {{template "service_card.tmpl" dict "Service" . "OK" false "Now" "never" "Err" ""}}
+    </div>
   {{end}}
 </div>
 {{end}}

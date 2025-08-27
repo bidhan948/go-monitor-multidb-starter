@@ -19,12 +19,17 @@
   <div class="mt-auto flex items-center gap-2">
     <button
       class="btn hover:opacity-90"
-      hx-get="/ui/partials/ping/{{.Service}}" hx-target="closest div" hx-swap="outerHTML">
+      hx-get="/ui/partials/ping/{{.Service}}"
+      hx-target="#card-{{.Service}}"
+      hx-swap="innerHTML">
       Ping
     </button>
     <button
       class="btn btn-ghost border hover:bg-slate-50 text-slate-900"
-      hx-get="/ui/partials/ping/{{.Service}}" hx-vals='{"reset":true}' hx-target="closest div" hx-swap="outerHTML">
+      hx-get="/ui/partials/ping/{{.Service}}"
+      hx-vals='{"reset":true}'
+      hx-target="#card-{{.Service}}"
+      hx-swap="innerHTML">
       Reset
     </button>
   </div>
