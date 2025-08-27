@@ -8,13 +8,13 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/go-chi/chi/v5"
+
 	"github.com/bidhan948/go-monitor-multidb-starter/internal/config"
 	"github.com/bidhan948/go-monitor-multidb-starter/internal/database"
 	"github.com/bidhan948/go-monitor-multidb-starter/internal/handlers"
 	"github.com/bidhan948/go-monitor-multidb-starter/internal/httpx"
 	"github.com/bidhan948/go-monitor-multidb-starter/internal/version"
-	"github.com/go-chi/chi/v5"
-	"github.com/go-chi/chi/v5/middleware"
 )
 
 func main() {
@@ -30,22 +30,16 @@ func main() {
 	}
 	defer mgr.Close()
 
-	r := chi.NewRouter()
-	r.Use(middleware.RealIP, middleware.RequestID, middleware.Logger, middleware.Recoverer)
+	base := httpx.NewRouter(httpx.Options{EnableCORS: false})
 
-	hHealth := handlers.NewHealth(mgr)
-	r.Get("/live", hHealth.Live)
-	r.Get("/ready", hHealth.Ready)
-
-	hDB := handlers.NewDBs(mgr)
-	r.Get("/dbs", hDB.List)
-	r.Get("/dbs/{service}/ping", hDB.Ping)
+	base.Route("/api/v1", func(v1 chi.Router) {
+		handlers.RegisterAll(v1, mgr)
+	})
 
 	log.Printf("version=%s commit=%s build=%s", version.Version, version.Commit, version.BuildDate)
 
-	srv := httpx.New(cfg.HTTPAddr, r, cfg.ReadTO, cfg.WriteTO, cfg.IdleTO)
+	srv := httpx.New(cfg.HTTPAddr, base, cfg.ReadTO, cfg.WriteTO, cfg.IdleTO)
 
-	// graceful shutdown
 	errCh := make(chan error, 1)
 	go func() { errCh <- srv.Start() }()
 
