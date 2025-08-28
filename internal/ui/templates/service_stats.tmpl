@@ -1,0 +1,9 @@
+{{define "service_stats.tmpl"}}
+  <h2>Database Stats for {{.DBName}}</h2>
+  <ul>
+    <li>Active Connections: {{.ActiveConnection}}</li>
+    <li>Transactions Committed: {{.XactCommit}}</li>
+    <li>Transactions Rolled Back: {{.XactRollback}}</li>
+    <li>Cache Hit Ratio: {{if .CacheHitRatioPct}}{{.CacheHitRatioPct}}%{{else}}N/A{{end}}</li>
+  </ul>
+{{end}}

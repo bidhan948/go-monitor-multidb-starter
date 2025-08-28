@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/bidhan948/go-monitor-multidb-starter/internal/database"
+	"github.com/bidhan948/go-monitor-multidb-starter/internal/store"
 	"github.com/go-chi/chi/v5"
 )
 
@@ -52,6 +53,7 @@ func (s *Server) Mount(r chi.Router) {
 	r.Get("/ui", s.Index)
 	r.Get("/ui/partials/services", s.PartialServices)
 	r.Get("/ui/partials/ping/{service}", s.PartialPing)
+	r.Get("/ui/partials/stats/{service}", s.PartialStats)
 }
 
 // Index: full page (Tailwind CDN + HTMX)
@@ -98,6 +100,25 @@ func (s *Server) PartialPing(w http.ResponseWriter, r *http.Request) {
 	}
 
 	s.render(w, "service_card.tmpl", data)
+}
+
+func (s *Server) PartialStats(w http.ResponseWriter, r *http.Request) {
+	svc := chi.URLParam(r, "service")
+	pool, ok := s.db.Pool(svc)
+	if !ok {
+		w.WriteHeader(http.StatusNotFound)
+		_, _ = w.Write([]byte("unknown service"))
+		return
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), 3*time.Second)
+	defer cancel()
+	stats, err := store.GetDBStats(ctx, pool)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		_, _ = w.Write([]byte("failed to get db stats"))
+		return
+	}
+	s.render(w, "service_stats.tmpl", stats)
 }
 
 func (s *Server) render(w http.ResponseWriter, name string, data any) {
