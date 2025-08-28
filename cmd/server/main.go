@@ -31,7 +31,7 @@ func main() {
 	}
 	defer mgr.Close()
 
-	base := httpx.NewRouter(httpx.Options{EnableCORS: false})
+	base := httpx.NewRouter(mgr, httpx.Options{EnableCORS: false})
 
 	base.Route("/api/v1", func(v1 chi.Router) {
 		handlers.RegisterAll(v1, mgr)
